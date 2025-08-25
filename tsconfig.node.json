@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "module": "CommonJS",
+    "outDir": "./dist-node"
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist-node"]
+} 

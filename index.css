@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* M&J Digital Agency Design System - Black & White Theme */
+@layer base {
+  :root {
+    /* Core Brand Colors - Pure B&W with sophisticated grays */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    
+    /* Agency Brand Palette */
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 0%;
+    
+    /* UI Elements */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --border: 0 0% 90%;
+    --input: 0 0% 95%;
+    --ring: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Agency Specific Colors */
+    --agency-gray-50: 0 0% 98%;
+    --agency-gray-100: 0 0% 96%;
+    --agency-gray-200: 0 0% 90%;
+    --agency-gray-300: 0 0% 83%;
+    --agency-gray-400: 0 0% 64%;
+    --agency-gray-500: 0 0% 45%;
+    --agency-gray-600: 0 0% 32%;
+    --agency-gray-700: 0 0% 25%;
+    --agency-gray-800: 0 0% 15%;
+    --agency-gray-900: 0 0% 9%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(0, 0%, 0%) 0%, hsl(0, 0%, 25%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(0, 0%, 95%) 0%, hsl(0, 0%, 100%) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(0, 0%, 100%, 0.1) 0%, hsla(0, 0%, 100%, 0.05) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsla(0, 0%, 0%, 0.1);
+    --shadow-medium: 0 8px 40px hsla(0, 0%, 0%, 0.15);
+    --shadow-hard: 0 20px 60px hsla(0, 0%, 0%, 0.25);
+    --shadow-glass: 0 8px 32px hsla(0, 0%, 0%, 0.1);
+    
+    /* Animations */
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    --radius: 8px;
+  }
+
+  .dark {
+    --background: 0 0% 9%;
+    --foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 20%;
+    --accent-foreground: 0 0% 100%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  html, body {
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scroll-behavior: smooth;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Agency Custom Components */
+  .glass-card {
+    @apply backdrop-blur-lg bg-white/10 border border-white/20;
+    box-shadow: var(--shadow-glass);
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-black to-gray-600 bg-clip-text text-transparent;
+  }
+  
+  .hero-text {
+    @apply text-6xl md:text-8xl font-black tracking-tight leading-none;
+  }
+  
+  /* Responsive section padding: edge-to-edge on mobile, padded on sm+ */
+  .section-padding {
+    @apply px-0 py-10 sm:px-6 lg:px-8 sm:py-16 lg:py-24;
+  }
+  
+  /* Responsive container: full width on mobile, max-w and centered on sm+ */
+  .container-custom {
+    @apply w-full max-w-none px-0 sm:max-w-7xl sm:mx-auto sm:px-6 lg:px-8;
+  }
+  
+  .agency-button {
+    @apply inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg;
+    @apply transition-all duration-300 transform hover:scale-105;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .agency-button-primary {
+    @apply agency-button bg-primary text-primary-foreground hover:bg-primary/90;
+    @apply focus:ring-primary;
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .agency-button-secondary {
+    @apply agency-button bg-secondary text-secondary-foreground border-2 border-primary;
+    @apply hover:bg-secondary/80;
+    @apply focus:ring-secondary;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
